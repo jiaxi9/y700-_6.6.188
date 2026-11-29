@@ -1,0 +1,21 @@
+name: workbuddy e2e build
+
+on:
+  push:
+    branches: [workbuddy-e2e-test]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S workbuddy-e2e -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run
+        run: ./build/workbuddy_e2e
